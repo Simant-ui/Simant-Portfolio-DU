@@ -3,42 +3,9 @@ import nodemailer from "nodemailer";
 import { requireAdmin } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
 import { SettingModel } from "@/models";
-import { decryptSecret, encryptSecret } from "@/lib/crypto";
+import { encryptSecret } from "@/lib/crypto";
 import { EmailLogModel } from "@/models/crm";
-
-export interface StoredSmtpConfig {
-  gmailEmail: string;
-  encryptedPassword: string;
-  fromName: string;
-  enabled: boolean;
-  updatedAt?: string;
-}
-
-async function getActiveSmtpConfig(): Promise<{
-  gmailEmail: string;
-  appPassword: string;
-  fromName: string;
-  enabled: boolean;
-} | null> {
-  await connectDB();
-  const doc = (await SettingModel.findOne({ key: "smtpConfig" }).lean()) as
-    | { value?: StoredSmtpConfig }
-    | null;
-  if (!doc?.value?.gmailEmail || !doc?.value?.encryptedPassword) {
-    return null;
-  }
-  try {
-    const appPassword = decryptSecret(doc.value.encryptedPassword);
-    return {
-      gmailEmail: doc.value.gmailEmail,
-      appPassword,
-      fromName: doc.value.fromName || "Simant Shrestha",
-      enabled: doc.value.enabled !== false,
-    };
-  } catch {
-    return null;
-  }
-}
+import { getActiveSmtpConfig, type StoredSmtpConfig } from "@/lib/smtp-config";
 
 export async function GET() {
   const admin = await requireAdmin();
@@ -108,7 +75,10 @@ export async function POST(req: Request) {
     { upsert: true, new: true }
   );
 
-  return NextResponse.json({ success: true, message: "SMTP settings saved securely (encrypted in MongoDB)." });
+  return NextResponse.json({
+    success: true,
+    message: "SMTP settings saved securely (encrypted in MongoDB).",
+  });
 }
 
 export async function PUT(req: Request) {
@@ -151,7 +121,10 @@ export async function PUT(req: Request) {
       status: "sent",
     });
 
-    return NextResponse.json({ success: true, message: `Test email sent successfully to ${testTo}!` });
+    return NextResponse.json({
+      success: true,
+      message: `Test email sent successfully to ${testTo}!`,
+    });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Failed to send test email.";
     await EmailLogModel.create({
