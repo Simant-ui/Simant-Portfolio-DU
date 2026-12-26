@@ -14,7 +14,7 @@ export interface StoredSmtpConfig {
   updatedAt?: string;
 }
 
-export async function getActiveSmtpConfig(): Promise<{
+async function getActiveSmtpConfig(): Promise<{
   gmailEmail: string;
   appPassword: string;
   fromName: string;
