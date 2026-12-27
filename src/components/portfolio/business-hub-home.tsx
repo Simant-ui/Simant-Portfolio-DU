@@ -100,6 +100,12 @@ export function BusinessHubHomeSection() {
           >
             Request a Meeting
           </Link>
+          <Link
+            href="/problem-solving"
+            className="inline-flex items-center gap-2 rounded-full border border-violet-500/35 bg-violet-500/10 px-6 py-3 text-sm font-semibold text-violet-500 dark:text-violet-300 hover:bg-violet-500/20 transition"
+          >
+            Share a Problem
+          </Link>
           <a
             href="#contact"
             className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] px-6 py-3 text-sm font-semibold hover:border-violet-500/40 transition"

@@ -60,6 +60,12 @@ const SIDEBAR_GROUPS = [
       { label: "Email & SMTP", href: "/admin/smtp", icon: MessageSquare },
     ],
   },
+  {
+    title: "Problem Management",
+    items: [
+      { label: "All Problems", href: "/admin/problems", icon: Lightbulb },
+    ],
+  },
 ];
 
 export function AdminShell({

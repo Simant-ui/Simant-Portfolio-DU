@@ -554,6 +554,7 @@ export function Footer() {
               <li><Link href="/partnership" className="hover:text-violet-400 transition">Partnership</Link></li>
               <li><Link href="/service-inquiry" className="hover:text-violet-400 transition">Request a Service</Link></li>
               <li><Link href="/meeting-request" className="hover:text-violet-400 transition">Request a Meeting</Link></li>
+              <li><Link href="/problem-solving" className="hover:text-violet-400 transition">Problem Solving Hub</Link></li>
             </ul>
           </div>
 

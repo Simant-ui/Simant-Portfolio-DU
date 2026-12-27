@@ -1,6 +1,8 @@
 import crypto from "node:crypto";
 
-export function generateReferenceId(prefix: "IDEA" | "SRV" | "INQ" | "PTR" | "MTG" | "LEAD"): string {
+export function generateReferenceId(
+  prefix: "IDEA" | "SRV" | "INQ" | "PTR" | "MTG" | "LEAD" | "PRB"
+): string {
   const now = new Date();
   const y = now.getFullYear();
   const m = String(now.getMonth() + 1).padStart(2, "0");
